@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+}
+
+:root {
+  /* Dark Theme (Default) */
+  --primary: #ff4d4d;
+  --secondary: #4d79ff;
+  --bg: #0f172a;
+  --card: #1e293b;
+  --text: #f8fafc;
+  --glass-bg: rgba(30, 41, 59, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --overlay: rgba(15, 23, 42, 0.8);
+}
+
+.light {
+  /* Light Theme */
+  --primary: #ff3333;
+  --secondary: #3366ff;
+  --bg: #f0fdf4; /* Light nature tint */
+  --card: #ffffff;
+  --text: #0f172a;
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(0, 0, 0, 0.1);
+  --overlay: rgba(255, 255, 255, 0.6);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Poppins", sans-serif;
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
+  touch-action: manipulation;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Glassmorphism utilities */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--glass-bg), var(--glass-bg)), linear-gradient(90deg, var(--primary), var(--secondary), #22c55e, var(--primary));
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 300% 300%;
+  animation: gradient-border 6s ease infinite;
+  transition: all 0.3s ease;
+}
+
+@keyframes bg-pan {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.bg-animated-gradient {
+  background: linear-gradient(-45deg, rgba(255, 77, 77, 0.2), rgba(77, 121, 255, 0.2), rgba(34, 197, 94, 0.2), rgba(255, 77, 77, 0.2));
+  background-size: 400% 400%;
+  animation: bg-pan 15s ease infinite;
+}
+
+.btn-animated {
+  background-image: linear-gradient(90deg, var(--primary), var(--secondary), #f97316, var(--primary));
+  background-size: 300% 300%;
+  animation: gradient-border 3s ease infinite;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-animated:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px var(--primary);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--card);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--secondary);
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Screen Shake Animation */
+@keyframes shake {
+  0% { transform: translate(0) }
+  25% { transform: translate(-4px, 2px) }
+  50% { transform: translate(4px, -2px) }
+  75% { transform: translate(-3px, 2px) }
+  100% { transform: translate(0) }
+}
+
+.animate-shake {
+  animation: shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Fly Shadow */
+.fly-shadow {
+  position: absolute;
+  width: 40px;
+  height: 15px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  filter: blur(4px);
+  transform: translate(-50%, -50%);
+  transition: all 0.1s ease-out;
+  pointer-events: none;
+}
+
+@keyframes gradient-border {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animated-border {
+  border: 2px solid transparent;
+  background-image: linear-gradient(var(--glass-bg), var(--glass-bg)), linear-gradient(90deg, #ff4d4d, #4d79ff, #22c55e, #ff4d4d);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 300% 300%;
+  animation: gradient-border 4s ease infinite;
+}
+

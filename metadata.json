@@ -1,0 +1,5 @@
+{
+  "name": "Catch The Annoying Fly",
+  "description": "An arcade reflex game where you catch a fast-moving fly before time runs out.",
+  "requestFramePermissions": []
+}
